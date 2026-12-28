@@ -11,6 +11,7 @@
 #include "gameobjects.h"
 #include "gameobjects_draw.h"
 #include "soundbank.h"
+#include "pause.h"
 //#include "mgba.h"
 
 // might hit sprite-pixels per scanline limit if too high.
@@ -618,14 +619,17 @@ int main(){
 			// Otherwise game start may get triggered instantly
 			update_keys();
 		}
-		if(btnp(KEY_SELECT)){
-			paused = !paused;
-			// somehow seems to not pause soundeffects.
-			// seems like maxmod does not support that :(
+		else if(pause_update()){
+			VBlankIntrWait();
+			mmFrame();
 			if(paused)
-				mmPause();
-			else
-				mmResume();
+				pause_present();
+			VBlankIntrWait();
+			mmFrame();
+			// only read keys: update_pico8() would upload an empty OAM
+			// on the resume frame, since nothing was drawn
+			update_keys();
+			continue;
 		}
 
 		VBlankIntrWait();

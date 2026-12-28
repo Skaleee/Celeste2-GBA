@@ -14,7 +14,7 @@ Play the original game and view its source at https://www.lexaloffle.com/bbs/?ti
 - DPAD - move
 - A/L - jump
 - B/R - grapple
-- Select - pause
+- Start (or Select) - pause menu: continue / reset cart
 - hold L+R+DOWN+B and press START - reset game
 
 # Screenshots
